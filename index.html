@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intranet — Accueil</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy:   #0f1e3c;
+      --blue:   #1a3a6e;
+      --accent: #e8a020;
+      --light:  #f4f6fb;
+      --white:  #ffffff;
+      --text:   #2c3e50;
+      --muted:  #6b7a95;
+      --border: #dce3f0;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--light);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 0 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+      box-shadow: 0 2px 16px rgba(0,0,0,.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-icon {
+      width: 38px; height: 38px;
+      background: var(--accent);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+    }
+
+    .logo-text {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.35rem;
+      letter-spacing: .5px;
+    }
+
+    .logo-text span { color: var(--accent); }
+
+    nav { display: flex; gap: 8px; }
+
+    nav a {
+      color: rgba(255,255,255,.75);
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: .9rem;
+      font-weight: 500;
+      transition: background .2s, color .2s;
+    }
+
+    nav a:hover { background: rgba(255,255,255,.1); color: var(--white); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 60%, #1e4d8c 100%);
+      color: var(--white);
+      padding: 80px 48px 90px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      right: -60px; top: -60px;
+      width: 420px; height: 420px;
+      border-radius: 50%;
+      background: rgba(232,160,32,.12);
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      right: 100px; bottom: -80px;
+      width: 260px; height: 260px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.06);
+      pointer-events: none;
+    }
+
+    .hero-label {
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.2;
+      max-width: 580px;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: rgba(255,255,255,.7);
+      max-width: 480px;
+      line-height: 1.7;
+      font-size: 1rem;
+    }
+
+    /* ── CARDS SECTION ── */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 60px 48px;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: .92rem;
+      margin-bottom: 36px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 32px 28px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: transform .2s, box-shadow .2s, border-color .2s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .3s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(15,30,60,.12);
+      border-color: transparent;
+    }
+
+    .card:hover::before { transform: scaleX(1); }
+
+    .card-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+    }
+
+    .card-icon.rh  { background: #fff4e0; }
+    .card-icon.it  { background: #e8f0fe; }
+    .card-icon.com { background: #eafaf1; }
+    .card-icon.dir { background: #fdecea; }
+
+    .card h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .card p {
+      font-size: .88rem;
+      color: var(--muted);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .card-link {
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--accent);
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    .card-link::after { content: '→'; transition: transform .2s; }
+    .card:hover .card-link::after { transform: translateX(4px); }
+
+    /* ── ANNOUNCEMENTS ── */
+    .announce {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px 32px;
+    }
+
+    .announce-title {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--navy);
+      margin-bottom: 18px;
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    .announce-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .announce-item:last-child { border-bottom: none; }
+
+    .announce-date {
+      background: var(--light);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--blue);
+      min-width: 64px;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .announce-text { font-size: .9rem; color: var(--text); line-height: 1.5; }
+    .announce-text strong { display: block; font-weight: 600; color: var(--navy); margin-bottom: 2px; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,.5);
+      text-align: center;
+      padding: 24px 48px;
+      font-size: .82rem;
+    }
+
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">🏢</div>
+    <div class="logo-text">Intra<span>Net</span></div>
+  </div>
+  <nav>
+    <a href="index.php">Accueil</a>
+    <a href="rh/demande-conges.php">Ressources Humaines</a>
+    <a href="it/incident.php">Support IT</a>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="hero-label">Portail interne</div>
+  <h1>Bienvenue sur votre espace de travail</h1>
+  <p>Accédez à tous vos services internes : ressources humaines, support informatique, communications et bien plus depuis un seul endroit.</p>
+</div>
+
+<div class="section">
+  <div class="section-title">Services disponibles</div>
+  <div class="section-sub">Cliquez sur une carte pour accéder au formulaire correspondant.</div>
+
+  <div class="cards">
+
+    <a class="card" href="rh/demande-conges.php">
+      <div class="card-icon rh">🌴</div>
+      <h3>Demande de congés</h3>
+      <p>Soumettez votre demande de congés annuels, RTT, congé maladie ou autre. Votre responsable sera notifié automatiquement.</p>
+      <div class="card-link">Faire une demande</div>
+    </a>
+
+    <a class="card" href="it/incident.php">
+      <div class="card-icon it">🖥️</div>
+      <h3>Déclaration d'incident IT</h3>
+      <p>Signalez un problème informatique (matériel, réseau, logiciel, sécurité). Notre équipe IT interviendra selon le niveau d'urgence.</p>
+      <div class="card-link">Déclarer un incident</div>
+    </a>
+
+    <a class="card" href="#">
+      <div class="card-icon com">📢</div>
+      <h3>Actualités internes</h3>
+      <p>Retrouvez les dernières communications de la direction, les événements et annonces importantes pour tous les collaborateurs.</p>
+      <div class="card-link">Voir les actualités</div>
+    </a>
+
+    <a class="card" href="#">
+      <div class="card-icon dir">📋</div>
+      <h3>Annuaire de l'entreprise</h3>
+      <p>Consultez les coordonnées de vos collègues, organigramme par service et informations de contact des responsables.</p>
+      <div class="card-link">Consulter l'annuaire</div>
+    </a>
+
+  </div>
+</div>
+
+<div class="section" style="padding-top:0">
+  <div class="section-title">Annonces récentes</div>
+  <div class="section-sub">Informations et communications importantes.</div>
+
+  <div class="announce">
+    <div class="announce-title">📌 Tableau d'affichage</div>
+
+    <div class="announce-item">
+      <div class="announce-date">14<br>AVRIL</div>
+      <div class="announce-text">
+        <strong>Maintenance serveurs — nuit du 15 au 16 avril</strong>
+        Le service informatique procédera à une maintenance planifiée. L'intranet sera indisponible de 2h à 5h du matin.
+      </div>
+    </div>
+
+    <div class="announce-item">
+      <div class="announce-date">10<br>AVRIL</div>
+      <div class="announce-text">
+        <strong>Réunion d'équipe mensuelle — vendredi 18 avril</strong>
+        La réunion mensuelle se tiendra en salle de conférence B à 14h00. Présence de tous les chefs de service requise.
+      </div>
+    </div>
+
+    <div class="announce-item">
+      <div class="announce-date">2<br>AVRIL</div>
+      <div class="announce-text">
+        <strong>Nouveau processus de demande de congés</strong>
+        À partir de ce mois, toutes les demandes de congés doivent être soumises via ce portail. Les demandes papier ne seront plus acceptées.
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  &copy; 2026 — Portail Intranet Entreprise &nbsp;|&nbsp;
+  <a href="it/incident.php">Support IT</a> &nbsp;|&nbsp;
+  <a href="rh/demande-conges.php">RH</a>
+</footer>
+
+</body>
+</html>
